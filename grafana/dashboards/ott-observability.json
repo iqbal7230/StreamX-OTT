@@ -1,0 +1,191 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "id": 1,
+      "title": "HTTP request rate",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "reqps"}, "overrides": []},
+      "targets": [{"expr": "sum by (route) (rate(http_requests_total[5m]))", "legendFormat": "{{route}}", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "title": "HTTP P95 latency",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m])))", "legendFormat": "{{route}}", "refId": "A"}]
+    },
+    {
+      "id": 3,
+      "title": "HTTP requests in flight",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "targets": [{"expr": "http_requests_in_flight", "legendFormat": "{{service}}", "refId": "A"}]
+    },
+    {
+      "id": 4,
+      "title": "Rate-limited requests",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "fieldConfig": {"defaults": {"unit": "reqps"}, "overrides": []},
+      "targets": [{"expr": "sum by (route) (rate(http_rate_limited_total[5m]))", "legendFormat": "{{route}}", "refId": "A"}]
+    },
+    {
+      "id": 5,
+      "title": "Video starts",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16},
+      "fieldConfig": {"defaults": {"unit": "reqps"}, "overrides": []},
+      "targets": [{"expr": "rate(ott_video_starts_total[5m])", "legendFormat": "starts/sec", "refId": "A"}]
+    },
+    {
+      "id": 6,
+      "title": "Playback errors and rebuffers",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16},
+      "fieldConfig": {"defaults": {"unit": "reqps"}, "overrides": []},
+      "targets": [
+        {"expr": "rate(ott_playback_errors_total[5m])", "legendFormat": "errors/sec", "refId": "A"},
+        {"expr": "rate(ott_rebuffer_seconds_total[5m])", "legendFormat": "rebuffer seconds/sec", "refId": "B"}
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Playback performance P95",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 24},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le, route) (rate(http_request_duration_seconds_bucket{route=~\"/api/v1/videos/.+/(playback|hls/.+)\"}[5m])))", "legendFormat": "{{route}}", "refId": "A"}]
+    },
+    {
+      "id": 8,
+      "title": "Unique playback sessions",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 8, "x": 12, "y": 24},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "targets": [{"expr": "ott_playback_unique_sessions", "legendFormat": "Sessions", "refId": "A"}]
+    },
+    {
+      "id": 9,
+      "title": "Average watch duration",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 8, "x": 0, "y": 32},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [{"expr": "ott_playback_average_watch_duration_seconds", "legendFormat": "Seconds", "refId": "A"}]
+    },
+    {
+      "id": 10,
+      "title": "Active VOD users",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 8, "x": 8, "y": 32},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "targets": [{"expr": "ott_active_vod_users", "legendFormat": "Users", "refId": "A"}]
+    },
+    {
+      "id": 11,
+      "title": "Active users",
+      "type": "piechart",
+      "gridPos": {"h": 8, "w": 8, "x": 16, "y": 32},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "targets": [
+        {"expr": "ott_active_vod_users", "legendFormat": "Authenticated users", "refId": "A"},
+        {"expr": "ott_active_anonymous_users", "legendFormat": "Anonymous users", "refId": "B"}
+      ],
+      "options": {
+        "pieType": "pie",
+        "displayLabels": ["name", "value", "percent"],
+        "legend": {"displayMode": "table", "placement": "right", "values": ["value", "percent"]},
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      }
+    },
+    {
+      "id": 12,
+      "title": "Active playback sessions by device",
+      "type": "piechart",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 40},
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []},
+      "targets": [{"expr": "ott_active_playback_sessions_by_device", "legendFormat": "{{device_type}}", "refId": "A"}],
+      "options": {
+        "pieType": "pie",
+        "displayLabels": ["name", "value", "percent"],
+        "legend": {"displayMode": "table", "placement": "right", "values": ["value", "percent"]},
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      }
+    },
+    {
+      "id": 13,
+      "title": "Authentication attempts",
+      "type": "piechart",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 40},
+      "fieldConfig": {"defaults": {"unit": "reqps"}, "overrides": []},
+      "targets": [{"expr": "sum by (outcome) (rate(ott_auth_attempts_total[5m]))", "legendFormat": "{{outcome}}", "refId": "A"}],
+      "options": {
+        "pieType": "pie",
+        "displayLabels": ["name", "value", "percent"],
+        "legend": {"displayMode": "table", "placement": "right", "values": ["value", "percent"]},
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}
+      }
+    },
+    {
+      "id": 14,
+      "title": "CPU utilization",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 48},
+      "fieldConfig": {"defaults": {"unit": "percent"}, "overrides": []},
+      "targets": [{"expr": "system_cpu_usage_percent", "legendFormat": "CPU", "refId": "A"}]
+    },
+    {
+      "id": 15,
+      "title": "Memory utilization",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 48},
+      "fieldConfig": {"defaults": {"unit": "percent"}, "overrides": []},
+      "targets": [{"expr": "system_memory_usage_percent", "legendFormat": "Memory", "refId": "A"}]
+    },
+    {
+      "id": 16,
+      "title": "Video startup time P95",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 56},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(ott_video_startup_seconds_bucket[5m])))", "legendFormat": "startup P95", "refId": "A"}]
+    },
+    {
+      "id": 17,
+      "title": "Watch duration",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 56},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [{"expr": "rate(ott_watch_seconds_total[5m])", "legendFormat": "watch seconds/sec", "refId": "A"}]
+    },
+    {
+      "id": 18,
+      "title": "Playback request rate",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 64},
+      "fieldConfig": {"defaults": {"unit": "reqps"}, "overrides": []},
+      "targets": [{"expr": "sum by (route, status) (rate(ott_playback_requests_total[5m]))", "legendFormat": "{{route}} {{status}}", "refId": "A"}]
+    },
+    {
+      "id": 19,
+      "title": "Playback entitlement denials",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 64},
+      "fieldConfig": {"defaults": {"unit": "reqps"}, "overrides": []},
+      "targets": [{"expr": "sum by (route, reason) (rate(ott_entitlement_denials_total[5m]))", "legendFormat": "{{route}} {{reason}}", "refId": "A"}]
+    }
+  ],
+  "schemaVersion": 41,
+  "tags": ["ott", "observability", "prometheus", "playback"],
+  "templating": {"list": []},
+  "time": {"from": "now-1h", "to": "now"},
+  "timezone": "browser",
+  "title": "OTT Observability",
+  "uid": "ott-observability",
+  "version": 2
+}

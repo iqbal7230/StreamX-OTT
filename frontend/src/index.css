@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-primary: #e50914;
+    --color-primary-hover: #f40612;
+    --color-bg-dark: #141414;
+    --color-bg-card: #1a1a2e;
+    --color-bg-surface: #16213e;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #b3b3b3;
+    --color-text-muted: #808080;
+    --color-accent: #e50914;
+    --color-gold: #f5c518;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background-color: #141414;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #141414;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  /* Hide scrollbar for carousels */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2.5 rounded-md transition-all duration-200 flex items-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-700/80 hover:bg-gray-600 text-white font-semibold px-6 py-2.5 rounded-md transition-all duration-200 flex items-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-white/10 text-white px-4 py-2 rounded-md transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-in-out hover:scale-105 hover:z-10 hover:shadow-xl hover:shadow-black/50;
+  }
+
+  .gradient-overlay {
+    background: linear-gradient(to top, #141414 0%, transparent 50%);
+  }
+
+  .gradient-overlay-right {
+    background: linear-gradient(to right, #141414 0%, transparent 50%);
+  }
+
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-gray-800 rounded;
+  }
+}
