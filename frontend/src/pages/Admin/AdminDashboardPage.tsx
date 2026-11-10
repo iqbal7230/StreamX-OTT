@@ -35,6 +35,7 @@ export default function AdminDashboardPage() {
   const [publishingVideo, setPublishingVideo] = useState<VideoResponse | null>(null);
   const [editingVideo, setEditingVideo] = useState<VideoResponse | null>(null);
   const [editTitle, setEditTitle] = useState('');
+  const [editThumbnail, setThumbnail] = useState('')
   const [editDescription, setEditDescription] = useState('');
 
   const navigate = useNavigate();
@@ -42,7 +43,7 @@ export default function AdminDashboardPage() {
   const fetchVideos = async () => {
     setLoading(true);
     try {
-      const data = await adminApi.getAllVideos('all', 200);
+      const data = await adminApi.getAllVideos('all', 100);
       setVideos(data);
     } catch (err: unknown) {
       console.error('Failed to load admin videos:', err);
@@ -100,6 +101,7 @@ export default function AdminDashboardPage() {
     setPublishingVideo(video);
     setEditTitle(video.title);
     setEditDescription(video.description || '');
+    setThumbnail(video.thumbnail_path || '')
   };
 
   const handleConfirmPublish = async () => {
@@ -191,6 +193,7 @@ export default function AdminDashboardPage() {
       await adminApi.updateVideo(editingVideo.id, {
         title: editTitle.trim(),
         description: editDescription.trim() || undefined,
+        thumbnail_path: editThumbnail || undefined,
       });
       showNotification('success', 'Video metadata updated successfully.');
       setEditingVideo(null);
@@ -887,7 +890,18 @@ export default function AdminDashboardPage() {
                   required
                 />
               </div>
-
+              <div>
+                <label className="block text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-1.5">
+                  Thumnail Path
+                </label>
+                <input
+                  type="text"
+                  value={editThumbnail}
+                  onChange={(e) => setThumbnail(e.target.value)}
+                  className="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-red-500"
+                  
+                />
+              </div>
               <div>
                 <label className="block text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-1.5">
                   Description
@@ -899,6 +913,7 @@ export default function AdminDashboardPage() {
                   className="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-3.5 py-2 text-sm focus:outline-none focus:border-red-500 resize-none"
                 />
               </div>
+              
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-neutral-800">

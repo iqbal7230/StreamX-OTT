@@ -56,8 +56,14 @@ export default function Navbar() {
     setShowProfileMenu(false);
   };
 
+  interface NavLinkItem {
+    to: string;
+    label: string;
+    icon?: React.ComponentType<{ size?: number; className?: string }>;
+  }
+
   // Base navigation links for normal users
-  const baseNavLinks = [
+  const baseNavLinks: NavLinkItem[] = [
     { to: '/', label: 'Home' },
     { to: '/movies', label: 'Browse Videos' },
     { to: '/watchlist', label: 'My Watchlist' },
@@ -65,7 +71,7 @@ export default function Navbar() {
   ];
 
   // Admin exclusive navigation links
-  const adminNavLinks = isUserAdmin
+  const adminNavLinks: NavLinkItem[] = isUserAdmin
     ? [
         { to: '/admin', label: 'Admin Dashboard', icon: LayoutDashboard },
         { to: '/upload', label: 'Upload Video', icon: UploadCloud },

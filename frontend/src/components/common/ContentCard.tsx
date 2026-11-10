@@ -151,11 +151,12 @@ export default function ContentCard({ video, progressPercent }: ContentCardProps
         </div>
 
         {/* Status Badge */}
-        {video.status !== 'ready' && (
+        {/* {video.status !== 'ready' && (
           <div className="absolute top-2 left-2 bg-amber-500/90 text-black text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow">
             {video.status}
           </div>
-        )}
+        )} */}
+
       </div>
 
       {/* Info details under card */}

@@ -2,6 +2,7 @@ import { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
 import MainLayout from '@/layouts/MainLayout';
+import ProtectedRoute from '@/components/common/ProtectedRoute';
 import { Loader2 } from 'lucide-react';
 
 // Lazy-loaded pages for code splitting & optimal performance
@@ -14,6 +15,7 @@ const HistoryPage = lazy(() => import('@/pages/History/HistoryPage'));
 const SearchPage = lazy(() => import('@/pages/Search/SearchPage'));
 const ProfilePage = lazy(() => import('@/pages/Profile/ProfilePage'));
 const UploadPage = lazy(() => import('@/pages/Upload/UploadPage'));
+const AdminDashboardPage = lazy(() => import('@/pages/Admin/AdminDashboardPage'));
 const LoginPage = lazy(() => import('@/pages/Login/LoginPage'));
 const RegisterPage = lazy(() => import('@/pages/Register/RegisterPage'));
 
@@ -48,7 +50,24 @@ export default function App() {
             <Route path="/history" element={<HistoryPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/upload" element={<UploadPage />} />
+
+            {/* Admin-Only Protected Routes */}
+            <Route
+              path="/upload"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN']}>
+                  <UploadPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN']}>
+                  <AdminDashboardPage />
+                </ProtectedRoute>
+              }
+            />
           </Route>
 
           {/* Immersive Dedicated Fullscreen HLS Player */}

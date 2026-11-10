@@ -46,7 +46,7 @@ export default function HeroBanner({ video }: HeroBannerProps) {
   };
 
   return (
-    <div className="relative w-full h-[75vh] sm:h-[80vh] lg:h-[88vh] overflow-hidden bg-neutral-950">
+    <div className="relative w-full h-[75vh] sm:h-[80vh] lg:h-[88vh] overflow-hidden bg-neutral-950 ">
       {/* Background Cinematic Visual */}
       {backdropUrl && !imgError ? (
         <img
@@ -69,7 +69,7 @@ export default function HeroBanner({ video }: HeroBannerProps) {
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-transparent" />
 
       {/* Hero Content Container */}
-      <div className="absolute bottom-0 left-0 right-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 z-10">
+      <div className="absolute bottom-7 left-0 right-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 z-10">
         <div className="max-w-2xl">
           {/* Platform & Badge Header */}
           <div className="flex items-center gap-2.5 mb-3 flex-wrap">
