@@ -70,9 +70,11 @@ export default function PlayerPage() {
 
         const playbackData = await videoApi.getPlaybackUrl(Number(id));
         setHlsUrl(playbackData.hls_url);
+        
       } catch (err: unknown) {
+        navigate("/login")
         console.error('Failed to load playback stream:', err);
-        setError('Playback authorization failed or the stream is currently unavailable.');
+        // setError('Playback authorization failed or the stream is currently unavailable.');
       } finally {
         setLoading(false);
       }
@@ -116,6 +118,11 @@ export default function PlayerPage() {
 
       hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
         // Collect available quality levels
+        // testing code 
+        // --------------------------------------------
+        console.log('Parsed HLS levels:', data.levels);
+        
+
         const qualityLevels = data.levels.map((lvl, index) => ({
           id: index,
           name: lvl.height ? `${lvl.height}p` : `${Math.round(lvl.bitrate / 1000)}k`,
@@ -438,12 +445,7 @@ export default function PlayerPage() {
             </button>
             <div>
               <h2 className="text-white font-bold text-base sm:text-lg line-clamp-1">{video.title}</h2>
-              <div className="flex items-center gap-2 text-xs text-neutral-400">
-                <span className="bg-red-600/80 text-white text-[10px] font-bold px-1.5 py-0.2 rounded uppercase">
-                  HLS Streaming
-                </span>
-                <span>Adaptive Bitrate</span>
-              </div>
+              
             </div>
           </div>
         </div>

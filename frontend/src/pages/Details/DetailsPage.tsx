@@ -223,69 +223,7 @@ export default function DetailsPage() {
               </button>
             </div>
 
-            {/* Telemetry & Analytics Dashboard (real data from backend!) */}
-            {summary && (
-              <div className="bg-neutral-900/60 border border-neutral-800 rounded-xl p-5 mb-10 max-w-3xl">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-400 mb-4">
-                  <BarChart3 size={16} className="text-red-500" />
-                  <span>Playback QoS & Streaming Telemetry (Real Backend Analytics)</span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                  <div className="bg-neutral-950/70 p-3 rounded-lg border border-neutral-800/80">
-                    <p className="text-xl font-bold text-white">{summary.starts}</p>
-                    <p className="text-[11px] text-neutral-400 mt-0.5">Stream Plays</p>
-                  </div>
-                  <div className="bg-neutral-950/70 p-3 rounded-lg border border-neutral-800/80">
-                    <p className="text-xl font-bold text-white">{summary.completions}</p>
-                    <p className="text-[11px] text-neutral-400 mt-0.5">Completions</p>
-                  </div>
-                  <div className="bg-neutral-950/70 p-3 rounded-lg border border-neutral-800/80">
-                    <p className="text-xl font-bold text-white">
-                      {Math.round(summary.total_watch_duration_seconds / 60)}m
-                    </p>
-                    <p className="text-[11px] text-neutral-400 mt-0.5">Total Watch Time</p>
-                  </div>
-                  <div className="bg-neutral-950/70 p-3 rounded-lg border border-neutral-800/80">
-                    <p className="text-xl font-bold text-white">{summary.unique_sessions}</p>
-                    <p className="text-[11px] text-neutral-400 mt-0.5">Unique Sessions</p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Video File Technical Specs */}
-            <div className="border-t border-neutral-900 pt-6 max-w-3xl">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
-                <Layers size={14} />
-                <span>Technical Stream Metadata</span>
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 text-xs text-neutral-400">
-                <div>
-                  <span className="text-neutral-500">Video ID: </span>
-                  <span className="font-mono text-neutral-300">#{video.id}</span>
-                </div>
-                <div>
-                  <span className="text-neutral-500">HLS Manifest: </span>
-                  <span className="font-mono text-neutral-300 truncate">
-                    {video.hls_path || 'hls/master.m3u8'}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-neutral-500">Uploaded On: </span>
-                  <span className="text-neutral-300">
-                    {new Date(video.created_at).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    })}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-neutral-500">Transcoder: </span>
-                  <span className="text-neutral-300">FFmpeg 4K Multi-Variant HLS</span>
-                </div>
-              </div>
-            </div>
+            
           </div>
         </div>
 

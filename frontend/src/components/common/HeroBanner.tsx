@@ -65,7 +65,7 @@ export default function HeroBanner({ video }: HeroBannerProps) {
 
       {/* Layered Vignette Overlays for pure OTT aesthetic */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/50 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/80 to-transparent" />
+      {/* <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/80 to-transparent" /> */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-transparent" />
 
       {/* Hero Content Container */}
@@ -80,9 +80,9 @@ export default function HeroBanner({ video }: HeroBannerProps) {
             <span className="text-neutral-300 text-xs font-semibold uppercase tracking-wider bg-black/40 backdrop-blur-sm border border-white/10 px-2 py-0.5 rounded">
               Ultra HD 4K
             </span>
-            <span className="text-neutral-400 text-xs font-semibold uppercase tracking-wider">
+            {/* <span className="text-neutral-400 text-xs font-semibold uppercase tracking-wider">
               StreamX Exclusive
-            </span>
+            </span> */}
           </div>
 
           {/* Title */}

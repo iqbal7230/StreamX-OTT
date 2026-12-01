@@ -42,6 +42,7 @@ export const videoApi = {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
+      timeout: 0, // Disable 15s default timeout for large video uploads to S3
       params: {
         title,
         ...(description ? { description } : {}),

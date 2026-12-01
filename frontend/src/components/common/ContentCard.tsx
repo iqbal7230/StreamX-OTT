@@ -175,9 +175,7 @@ export default function ContentCard({ video, progressPercent }: ContentCardProps
               </span>
             </>
           )}
-          <span className="ml-auto text-[10px] font-bold uppercase tracking-wide border border-neutral-800 px-1.5 py-0.2 rounded text-neutral-400">
-            HLS
-          </span>
+          
         </div>
       </div>
     </div>

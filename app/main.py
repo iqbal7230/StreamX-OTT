@@ -29,6 +29,7 @@ origins = [
     "http://127.0.0.1:3001",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://my-ott-frontend.s3-website.ap-south-1.amazonaws.coma",
 ]
 
 
@@ -61,13 +62,6 @@ async def _collect_periodically() -> None:
 app = FastAPI(
     swagger_ui_parameters={"persistAuthorization": True},
     lifespan=lifespan,
-)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
 )
 
 PUBLIC_PATHS={
@@ -141,6 +135,26 @@ async def authenticate(request : Request, call_next):
 
     response = await call_next(request)
     return response
+
+
+# Register CORSMiddleware LAST so it is the outermost middleware and wraps
+# all responses, including 401s from authenticate and error responses.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.exception("Unhandled error processing %s %s", request.method, request.url.path)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Internal server error"},
+    )
 
 
 

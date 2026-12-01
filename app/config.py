@@ -27,10 +27,33 @@ class Settings(BaseSettings):
     CELERY_BROKER_URL: str = "redis://localhost:6379/0"
     CELERY_RESULT_BACKEND: str = "redis://localhost:6379/1"
 
+    # AWS S3 Settings
+    S3_ACCESS_KEY: str | None = Field(default=None, alias="s3_access_key")
+    S3_SECRET_KEY: str | None = Field(default=None, alias="s3_secret_key")
+    S3_BUCKET_NAME: str | None = Field(default=None, alias="s3_bucket_name")
+    S3_REGION_NAME: str | None = Field(default="ap-south-1", alias="s3_region_name")
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",
+        populate_by_name=True,
     )
+
+    @computed_field
+    @property
+    def s3_region(self) -> str:
+        if self.S3_REGION_NAME and self.S3_REGION_NAME.strip():
+            return self.S3_REGION_NAME.strip()
+        return "ap-south-1"
+
+    @computed_field
+    @property
+    def s3_enabled(self) -> bool:
+        return bool(
+            self.S3_ACCESS_KEY
+            and self.S3_SECRET_KEY
+            and self.S3_BUCKET_NAME
+        )
 
     @computed_field
     @property

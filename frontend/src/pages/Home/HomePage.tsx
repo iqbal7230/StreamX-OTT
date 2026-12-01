@@ -76,15 +76,12 @@ export default function HomePage() {
         <HeroBanner video={heroVideo} />
       ) : (
         <div className="relative pt-32 pb-20 px-6 max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-red-600/20 text-red-400 px-3 py-1 rounded-full text-xs font-semibold uppercase mb-4 border border-red-500/20">
-            <Sparkles size={14} />
-            Streaming Engine Online
-          </div>
+          
           <h1 className="text-4xl sm:text-6xl font-black mb-6 tracking-tight">
             Welcome to <span className="text-red-600">StreamX</span>
           </h1>
           <p className="text-neutral-400 text-lg max-w-2xl mx-auto mb-8">
-            Your high-fidelity OTT streaming platform is initialized and connected to the backend. Upload your first video to start streaming!
+            Your high-fidelity OTT platform
           </p>
           <div className="flex items-center justify-center gap-4">
             <Link
@@ -129,7 +126,7 @@ export default function HomePage() {
         {/* Trending Now */}
         {trendingVideos.length > 0 && (
           <ContentRow
-            title="🔥 Trending Now"
+            title="Trending Now"
             subtitle="Most watched this week on StreamX"
             items={trendingVideos}
           />
@@ -138,7 +135,7 @@ export default function HomePage() {
         {/* Recently Added */}
         {recentVideos.length > 0 && (
           <ContentRow
-            title="✨ Latest Releases"
+            title="Latest Releases"
             subtitle="Recently transcoded and published"
             items={recentVideos}
           />
@@ -153,27 +150,7 @@ export default function HomePage() {
           />
         )}
 
-        {/* Studio Upload Banner CTA */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-          <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-neutral-900 via-neutral-900 to-red-950/40 border border-neutral-800 p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
-            <div className="max-w-xl">
-              <span className="text-red-500 text-xs font-bold uppercase tracking-wider">StreamX Creator Studio</span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-2">
-                Have videos you want to stream?
-              </h3>
-              <p className="text-neutral-400 text-sm leading-relaxed">
-                Upload MP4, MOV, or MKV videos directly to the backend. Our Celery and FFmpeg pipeline automatically transcodes them into multi-bitrate HLS streams with signed token playback.
-              </p>
-            </div>
-            <Link
-              to="/upload"
-              className="flex-shrink-0 flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-lg shadow-xl shadow-red-600/20 transition-all hover:scale-105"
-            >
-              <UploadCloud size={20} />
-              <span>Launch Studio</span>
-            </Link>
-          </div>
-        </div>
+       
       </div>
     </div>
   );
